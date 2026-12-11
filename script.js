@@ -16,13 +16,3 @@ if(p[6])k='<a class="kw" href="#landing"><svg class="i"><use href="#page"/></svg
 return '<div class="col-12 col-md-6 col-lg-4"><div class="card pj h-100"><div><span class="pill">'+p[0]+'</span></div><h3>'+p[1]+'</h3><dl><dt>Problem</dt><dd>'+p[2]+'</dd><dt>What I did</dt><dd>'+p[3]+'</dd><dt>Result</dt><dd><span class="big">'+p[4]+'</span>'+k+'</dd></dl></div></div>'}).join("");
 var L=[["Hair course","hair.vlccinstitutechrompet.com","Built for the hair course Google Ads: one clear message and one simple enquiry form."],["Makeup course","makeup.vlccinstitutechrompet.com","Built for the makeup course Google Ads, so the page matches what the searcher clicked."],["Skincare course","skincare.vlccinstitutechrompet.com","Built for the skincare course Google Ads, fast on mobile and focused on enquiries."]];
 document.getElementById("lp").innerHTML=L.map(function(l){return '<div class="col-12 col-md-6 col-lg-4"><div class="card lp h-100"><h3>VLCC '+l[0]+'</h3><p>'+l[2]+'</p><div class="mt-auto pt-3"><a class="kw" target="_blank" rel="noopener" href="https://'+l[1]+'/"><svg class="i"><use href="#page"/></svg>'+l[1]+'<svg class="i"><use href="#ext"/></svg></a></div></div></div>'}).join("");
-/* 3D orbit */
-var v=document.getElementById("vis"),s=document.getElementById("stage"),ring=document.getElementById("oring"),ch=[].slice.call(document.querySelectorAll(".fl")),n=ch.length,A=0,T=0,lastT=0,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function lay(){var W=v.clientWidth,rx=W/2-62,ry=W*.2;ring.style.width=rx*2+"px";ring.style.height=ry*2+"px";
-ch.forEach(function(c,i){var th=A+i*2*Math.PI/n,d=(Math.sin(th)+1)/2,x=Math.cos(th)*rx,y=Math.sin(th)*ry+Math.sin(th*2+i)*7,sc=.7+.3*d;
-c.style.transform="translate(-50%,-50%) translate3d("+x+"px,"+y+"px,0) scale("+sc+")";c.style.opacity=.5+.5*d;c.style.zIndex=d>.5?20:5;c.style.filter=d<.35?"blur(.6px)":"none"})}
-function tick(t){A+=(t-lastT)*.00032;lastT=t;lay();requestAnimationFrame(tick)}
-lay();addEventListener("resize",lay);
-if(!rm){requestAnimationFrame(function(t){lastT=t;tick(t)});
-var tw=v.parentNode;tw.addEventListener("pointermove",function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform="rotateY("+x*16+"deg) rotateX("+-y*16+"deg)"});
-tw.addEventListener("pointerleave",function(){s.style.transform=""})}
